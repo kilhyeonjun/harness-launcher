@@ -518,7 +518,7 @@ usual history/auth/cache/provider effects, not sandbox, pre-provider live-manage
 identity, cross-host restore or full compatibility proof. Run the disposable
 fake-only checks with `bash test/test-omp-continuation.sh`; its default input is
 the pinned synthetic test fixture. An explicit paired fixture uses the same
-test-only admission ([fixture contract](../README.md#omp-test-source-fixture)); paired kernel tests
+test-only admission ([fixture contract](launcher-reference.md#omp-test-source-fixture)); paired kernel tests
 must additionally cover the real Entry/dispatcher/bound-runtime composition.
 
 ### Required OMP preparation and native consumption
