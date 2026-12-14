@@ -2,6 +2,12 @@
 
 Thanks for taking the time to improve the project. This repository is small, but launcher changes sit on top of shell startup, credentials, MCP configuration, and multiple AI CLIs. Focused pull requests with clear tests are much easier to review than broad rewrites.
 
+## First contribution
+
+Start with a [good first issue](https://github.com/kilhyeonjun/harness-launcher/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or try the [two-project walkthrough](README.md#try-two-projects-in-a-minute) in a clean shell. If a step is confusing, tell us the command, what you expected and what happened. Replace local paths with sample names. Do not paste environment dumps, transcripts or generated configuration.
+
+For a documentation fix, run `bash test/test-doc-links.sh` from the repository root and repeat the changed example. List the checks you actually ran in the PR. A documentation fix does not require an account with an AI provider.
+
 ## Before opening a change
 
 Use an issue when you want to:

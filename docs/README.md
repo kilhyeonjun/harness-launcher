@@ -1,6 +1,9 @@
 # Documentation
 
-The README covers installation and the first registered project. These documents explain the parts that matter when extending or debugging the launcher.
+To see which profile a directory selects, start with the [two-project walkthrough](../README.md#try-two-projects-in-a-minute). It does not launch an agent.
+
+- [Launcher reference](launcher-reference.md) — registration, commands, presets and advanced workflows.
+- [Two projects, one Codex login](two-projects.md) — what changes with the directory, what stays shared, and how to check before launch.
 
 ## User guides
 
