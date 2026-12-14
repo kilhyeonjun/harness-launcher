@@ -52,8 +52,17 @@ Install the prefix as a real executable and ensure `~/.local/bin` is on `PATH`:
 
 ```zsh
 harness-profile register "/path/to/harness"
-command -v <prefix>
+command -v wh
+whence -w wh
+whence -p wh
 ```
+
+Here `wh` is the configured prefix in this example. Use your own prefix in
+all three checks. `whence -w wh` reports `wh: function` when a shell function
+wins and `wh: command` when the executable wins. `whence -p wh` searches
+`PATH` for the executable even when a function shadows it. Verify that it
+prints the launcher installed in `~/.local/bin`; a function alone is not
+available to Orca.
 
 The executable reads only the canonical harness path from `~/.config/harness-launcher/profiles/<prefix>` and delegates to `harness-exec`. Registration is idempotent for the same canonical harness and launcher-owned command, but fails closed on regular files, foreign symlinks, registry symlinks, or a prefix already owned by another harness.
 
