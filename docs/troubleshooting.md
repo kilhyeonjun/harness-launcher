@@ -52,8 +52,11 @@ Install the prefix as a real executable and ensure `~/.local/bin` is on `PATH`:
 
 ```zsh
 harness-profile register "/path/to/harness"
-command -v <prefix>
+command -v myproject
+whence -w myproject
 ```
+
+Replace `myproject` with your actual prefix (avoid `<prefix>`, which Zsh parses as redirection). `whence -w` prints `myproject: function` for a shell function or `myproject: command` for an executable on `PATH`.
 
 The executable reads only the canonical harness path from `~/.config/harness-launcher/profiles/<prefix>` and delegates to `harness-exec`. Registration is idempotent for the same canonical harness and launcher-owned command, but fails closed on regular files, foreign symlinks, registry symlinks, or a prefix already owned by another harness.
 
