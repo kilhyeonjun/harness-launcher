@@ -67,6 +67,42 @@ harness-auto codex --version
 
 `no registered harness contains the current directory` means the Orca worktree is outside every registered harness boundary. Move only the disposable worktree base into the owning harness; do not move the harness or dirty source repository. `ambiguous registered harness boundary` means duplicate registry entries resolve to the same most-specific path and must be corrected before launch.
 
+## A nested checkout selects a different profile
+
+When both a parent and a nested checkout are registered, the deepest registered
+root containing the current directory wins. The choice is based on canonical
+paths, not the order of registration or the Git remote.
+
+Try it with sample directories in Zsh. This creates a temporary profile registry
+and command links, leaving your existing registrations alone.
+
+```zsh
+(
+  set -e
+  scratch=$(mktemp -d)
+  echo "Temporary registration directory: $scratch"
+  export HARNESS_PROFILE_HOME="$scratch/registry"
+  export HARNESS_PROFILE_BIN_DIR="$scratch/bin"
+  parent="$scratch/projects/site"
+  nested="$parent/tools/release"
+  mkdir -p "$parent/config" "$nested/config"
+  printf '%s\n' 'HARNESS_NAME="Site"' 'HARNESS_PREFIX="demo_site"' > "$parent/config/launcher.env"
+  printf '%s\n' 'HARNESS_NAME="Release"' 'HARNESS_PREFIX="demo_release"' > "$nested/config/launcher.env"
+  harness-profile register "$parent"
+  harness-profile register "$nested"
+  (cd "$parent" && harness-auto --explain codex)
+  (cd "$nested" && harness-auto --explain codex)
+)
+```
+
+The first JSON record has `profile: demo_site` and a `harness_root` ending in
+`projects/site`. The second has `profile: demo_release` and a `harness_root`
+ending in `projects/site/tools/release`. Both report
+`reason: registered-ancestor`; inside the nested checkout, both roots match,
+but the nested root is more specific. `--explain` exits before preparing or
+launching Codex, so the comparison needs no AI login. You can remove the
+printed temporary registration directory after reviewing the output.
+
 ## Plain `codex` or `claude` does not select a harness
 
 Plain-command routing is opt-in and depends on persistent profile entries:
